@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PlotPop Studio V4</title>
+  <link rel="icon" href="/assets/aistudio/new_logo_ee9c88a8.png">
+  <link rel="stylesheet" href="/studio.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "mp4-muxer": "/vendor/mp4-muxer/mp4-muxer.mjs"
+      }
+    }</script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><img alt="" src="/assets/aistudio/new_logo_ee9c88a8.png"><h1>PlotPop <span>Studio</span></h1><small>V4</small></div>
+  <div class="actions">
+    <button id="btnCleanCache" title="Clean temporary files" aria-label="Clean cache"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 7h16M5 7l1 14h12l1-14M9 7V3h6v4M10 11v6m4-6v6"/></svg><span>Clean cache</span></button>
+    <button id="btnBrandSettings" aria-label="Video branding"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M16 8a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg><span>Branding</span></button>
+    <button id="btnLoadEngine" class="btn-primary"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3l15 9-15 9z"/></svg><span id="loadText">Load engine</span></button>
+  </div>
+</header>
+<main>
+ <section class="left">
+  <div class="monitor">
+    <div class="monitor-head">
+      <div class="project"><span id="stageModeLabel">Preview</span><h2 id="brandTitle">Studio preview</h2></div>
+      <button id="expand" class="icon-button" aria-label="Toggle fullscreen" title="Fullscreen"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+    </div>
+    <div class="stage">
+      <video id="sample" poster="/assets/preview.jpg" playsinline preload="none" hidden aria-label="Platform Seven sample"></video>
+      <div id="deviceShell" class="mode-vertical" hidden><iframe id="engineFrame" title="3D scene preview" allow="autoplay"></iframe></div>
+      <div id="stageOverlay" class="stage-overlay">
+        <span id="overlayBadge">STANDBY</span>
+        <strong id="overlayTitle">Ready to preview</strong>
+        <span id="overlayDetail">Choose your settings and load the engine.</span>
+        <div id="engineLoadWrap" class="hidden">
+          <div class="progress-track"><div id="engineLoadFill" class="progress-fill"></div></div>
+          <div class="progress-stats"><span id="engineLoadStage">Preparing scene</span><span id="engineLoadPct">0%</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="transport">
+      <button id="btnPlay" class="icon-button" aria-label="Play" disabled><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 4l13 8-13 8z"/></svg></button>
+      <input id="scrubber" aria-label="Timeline position" type="range" min="0" max="4.4" step="0.01667" value="0" disabled>
+      <span id="timecode">00:00.0 / 00:04.4</span>
+      <button id="mute" class="icon-button" aria-label="Mute" title="Mute"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 5q7 7 0 14"/></svg></button>
+    </div>
+  </div>
+  <section class="panel shots" id="sampleStrip" hidden>
+    <div class="panel-header"><h2>Shots <small>4</small></h2><a href="/platform-seven.html" target="_blank" rel="noopener">Open 3D sample <svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 18L18 6M6 6h12v12"/></svg></a></div>
+    <div class="shot-strip"><button class="shot" data-start="0" aria-label="Jump to shot 1, Platform"><img src="/assets/shot-0.jpg" alt=""><span>01</span></button><button class="shot" data-start="1.14" aria-label="Jump to shot 2, Departure board"><img src="/assets/shot-1.jpg" alt=""><span>02</span></button><button class="shot" data-start="1.95" aria-label="Jump to shot 3, Reaction"><img src="/assets/shot-2.jpg" alt=""><span>03</span></button><button class="shot" data-start="3.1" aria-label="Jump to shot 4, Train"><img src="/assets/shot-3.jpg" alt=""><span>04</span></button></div>
+  </section>
+  <section class="panel" id="beatPanel" hidden>
+    <div class="panel-header"><h2>Scene beats</h2><span id="beatCountLabel"></span></div>
+    <div id="captionLine"></div><div id="beatsList" class="beats-list"></div>
+  </section>
+  <section class="panel hidden" id="titleCardPanel"><div class="panel-header"><h2>Video title</h2><button id="btnCopyTitle">Copy title</button></div><div id="shortTitleDisplay"></div><div id="shortTagsDisplay" hidden></div></section>
+ </section>
+ <aside>
+  <div class="tabs" role="tablist" aria-label="Studio settings"><button type="button" id="tab-video" role="tab" aria-controls="pane-video" aria-selected="true" tabindex="0"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h13v14H3z M16 10l5-3v10l-5-3"/></svg>Video</button><button type="button" id="tab-audio" role="tab" aria-controls="pane-audio" aria-selected="false" tabindex="-1"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10v4m4-9v14m4-17v20m4-16v12m4-9v6"/></svg>Audio</button><button type="button" id="tab-assets" role="tab" aria-controls="pane-assets" aria-selected="false" tabindex="-1"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10"/></svg>Assets</button></div>
+  <section id="pane-video" class="tab-pane" aria-labelledby="tab-video" role="tabpanel" ><div class="panel-header"><h2>Video settings</h2><button id="resetSettings">Reset</button></div><div class="control-row"><span class="spec-label">Aspect ratio</span><div class="seg-group" role="group" aria-label="Aspect ratio"><button class="seg-btn" id="fmtAuto">Auto</button><button class="seg-btn" id="fmtVert"><i class="r tall"></i>9:16</button><button class="seg-btn" id="fmtWide"><i class="r wide"></i>16:9</button><button class="seg-btn" id="fmtSq"><i class="r square"></i>1:1</button></div></div><div class="control-row"><span class="spec-label">Resolution</span><div class="seg-group" role="group" aria-label="Resolution"><button class="seg-btn" id="res1080">1080p</button><button class="seg-btn" id="res720">720p</button></div></div><div class="control-row"><span class="spec-label">Frame rate</span><div class="seg-group" role="group" aria-label="Frame rate"><button class="seg-btn" id="fps60">60 fps</button><button class="seg-btn" id="fps48">48 fps</button><button class="seg-btn" id="fps30">30 fps</button></div></div><div class="control-row"><span class="spec-label">Video style</span><div class="seg-group" role="group" aria-label="Video style"><button class="seg-btn" id="shortsLook">Shorts</button><button class="seg-btn" id="classicLook">Classic</button></div></div><div class="control-row"><span class="spec-label">Graphics quality</span><div class="seg-group" role="group" aria-label="Graphics quality"><button class="seg-btn" id="qualUltra">Ultra</button><button class="seg-btn" id="qualHigh">High</button><button class="seg-btn" id="qualFast">Fast</button></div></div><div class="control-row"><span class="spec-label">Processor</span><div class="seg-group" role="group" aria-label="Processor"><button class="seg-btn" id="compAuto">Auto GPU</button><button class="seg-btn" id="compLow">Low power</button><button class="seg-btn" id="compCpu">CPU</button></div></div></section>
+  <section id="pane-audio" class="tab-pane" aria-labelledby="tab-audio" role="tabpanel" hidden><div class="panel-header"><h2>Audio tracks</h2><span id="audioSummaryLabel"></span></div><div id="audioTracksList"></div></section>
+  <section id="pane-assets" class="tab-pane" aria-labelledby="tab-assets" role="tabpanel" hidden><div class="panel-header"><h2>Saved assets</h2><span id="updatesTotalSize"></span></div><p>Reuse saved props and locations across projects.</p><button id="btnCaptureUpdate">Capture assets</button><div id="updatesList"></div></section>
+  <div class="output">
+    <div class="panel-header"><h2>Output</h2><span id="outputFormat">MP4</span></div>
+    <div id="stageResBadge"></div>
+    <details><summary>File &amp; save location</summary><div class="location-box">
+            <div class="control-row">
+              <label for="outputFilename" class="spec-label">File Name</label>
+              <input id="outputFilename" type="text" class="text-input" value="studio-video.mp4" aria-label="Output MP4 file name" />
+            </div>
+            <div class="control-row">
+              <span class="spec-label">Save Location</span>
+              <span id="saveLocationLabel" class="location-path">Downloads</span>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button id="btnChooseLocation" type="button" class="btn-sm" style="flex: 1;">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" /></svg>
+                <span>Choose location</span>
+              </button>
+              <button id="btnClearLocation" type="button" class="btn-sm" style="display: none;">Reset</button>
+            </div>
+            <div id="iframeLocationHint" class="hint-box hidden">
+              <span>Preview iframe blocks folder picker. Open Studio in a full Chrome tab to pick any PC folder:</span>
+              <a id="openFullTabLink" href="/studio.html" target="_blank" rel="noopener noreferrer" class="btn-link btn-sm">Open Studio in Full Tab</a>
+            </div>
+            <label class="checkbox-row">
+              <input id="autoSaveToggle" type="checkbox" checked />
+              <span>Save automatically after export</span>
+            </label>
+          </div></details>
+    <details><summary>Device &amp; codec</summary><div class="spec-grid">
+            <div class="spec-row">
+              <span class="spec-label">Graphics</span>
+              <span id="gpuName" class="spec-value">Available after loading</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">WebCodecs H.264</span>
+              <span id="codecStatus" class="spec-value">Checking...</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Audio</span>
+              <span id="audioStatus" class="spec-value">Auto-detecting...</span>
+            </div>
+          </div></details>
+    <div id="metaStrip"></div>
+    <div>
+            <button type="button" id="qualityButton" class="btn-sm btn-cyan hidden" style="width:100%">Check video quality</button>
+            <div id="qualitySummary" role="status" aria-live="polite"></div>
+            <div id="qualityList" aria-label="Jump to a flagged frame"></div>
+          </div>
+          <div id="errorNotice" class="notice-box hidden" role="alert"></div>
+
+          <div style="display: flex; gap: 0.625rem;">
+            <button id="btnRender" type="button" class="btn-primary hidden" style="flex: 1;" disabled>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+              <span>Export MP4</span>
+            </button>
+            <button id="btnAbort" type="button" class="btn-danger" style="display: none;">Cancel</button>
+          </div>
+
+          <div id="progressWrap" class="progress-wrap hidden">
+            <div class="progress-track">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <div class="progress-stats">
+              <span id="progressFrames">0 / 0 frames (0%)</span>
+              <span id="progressSpeed">ETA --</span>
+            </div>
+          </div>
+
+          <div id="renderResult" class="render-result hidden">
+            <video id="renderedVideo" controls playsinline></video>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+              <span id="fileSizeLabel" style="font-size: 0.8rem; color: var(--ok); font-weight: 600;">MP4 ready</span>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button id="btnSaveAs" type="button" class="btn-sm">Save As...</button>
+                <a id="saveMp4Link" class="btn-link btn-primary btn-sm" download="studio-video.mp4" href="#">Download MP4</a>
+              </div>
+            </div>
+          </div>
+  </div>
+ </aside>
+</main>
+<div id="brandModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="brandModalTitle">
+    <div class="modal-card">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <svg class="ico" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+          <h2 id="brandModalTitle" class="panel-title">Video branding</h2>
+        </div>
+        <button id="btnCloseBrandModal" type="button" class="btn-sm">Close</button>
+      </div>
+
+      <div id="brandLockPane" style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <p style="margin: 0; font-size: 0.8rem; color: var(--text-dim); line-height: 1.45;">
+          Enter your passcode to update the logo and banner in your video.
+        </p>
+        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+          <input id="brandPasscodeInput" type="password" inputmode="numeric" autocomplete="off" class="text-input" placeholder="Enter passcode..." aria-label="Brand settings passcode" />
+          <button id="btnUnlockBrand" type="button" class="btn-primary">Unlock</button>
+        </div>
+        <div id="brandAuthError" class="notice-box hidden"></div>
+      </div>
+
+      <div id="brandEditorPane" class="hidden" style="display: flex; flex-direction: column; gap: 0.85rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; color: var(--text-dim);">
+          <span>Active In-Video Brand: <strong id="brandModeStatus" style="color: var(--text);">Default PlotPop</strong></span>
+          <span style="font-family: JetBrains Mono, monospace;">Max 8 MB · PNG/JPG/WEBP</span>
+        </div>
+
+        <div class="brand-preview-grid">
+          <div class="brand-preview-box">
+            <img id="brandPreviewLogoImg" class="brand-preview-logo" src="/assets/aistudio/new_logo_ee9c88a8.png" alt="In-video prop logo" />
+            <span style="font-size: 0.72rem; color: var(--text-dim);">In-Video Single-Prop Logo</span>
+            <label class="file-pick-btn">
+              <span>Upload Logo</span>
+              <input id="logoFileInput" type="file" accept="image/png,image/jpeg,image/webp" />
+            </label>
+          </div>
+          <div class="brand-preview-box">
+            <img id="brandPreviewBannerImg" class="brand-preview-banner" src="/assets/aistudio/new_best_c441954c.png" alt="In-video wall banner" />
+            <span style="font-size: 0.72rem; color: var(--text-dim);">In-Video Safe Wall Banner</span>
+            <label class="file-pick-btn">
+              <span>Upload Wall Banner</span>
+              <input id="bannerFileInput" type="file" accept="image/png,image/jpeg,image/webp" />
+            </label>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+          <span class="spec-label">Brand Upload History (One-Click Restore)</span>
+          <div id="brandHistoryGrid" class="history-grid"></div>
+        </div>
+
+        <div id="brandSaveError" class="notice-box hidden"></div>
+
+        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap; justify-content: space-between;">
+          <button id="btnResetBrand" type="button" class="btn-danger btn-sm">Reset Default</button>
+          <button id="btnSaveBrand" type="button" class="btn-primary">Save &amp; Apply to Video</button>
+        </div>
+      </div>
+    </div>
+  </div>
+<div id="toastStack" class="toast-stack" aria-live="polite"></div>
+<script type="module" src="/studio.js"></script>
+</body>
+</html>

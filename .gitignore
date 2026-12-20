@@ -1,0 +1,26 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+studio-project/.env
+studio-project/.env.*
+!studio-project/.env.example
+env
+
+# Dependencies & build outputs
+node_modules/
+dist/
+studio-project/node_modules/
+
+# Ephemeral voice cache & intermediate uncompressed WAV renders
+studio-project/voice/cache/
+studio-project/out/*.wav
+studio-project/out/*.log
+
+# Temporary / workspace metadata
+.aistudio/
+*.rar
+*.zip
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Platform Seven · PlotPop V4</title>
+<style>
+@font-face{font-family:Montserrat;font-weight:700;src:url(/fonts/Montserrat-Bold.ttf)}
+*{box-sizing:border-box}body{margin:0;color:#f2f6ff;background:#090e1a;min-height:100dvh;display:grid;place-items:center;font:14px system-ui,sans-serif}
+main{width:min(94vw,48vh,540px);padding:12px 0}canvas{width:100%;display:block;border-radius:12px}
+header,footer{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0}
+strong{font:700 16px Montserrat, sans-serif}small{color:#9eb3d3}
+button{background:#8dffe4;color:#0b1930;font:inherit;font-weight:bold;border:0;border-radius:8px;padding:9px 15px;cursor:pointer}
+input{flex:1;min-width:0;accent-color:#8dffe4}output{font-variant-numeric:tabular-nums}
+</style>
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three/jsm/"}}</script>
+</head>
+<body>
+<main>
+<header><strong>Platform Seven</strong><small>3D preview · 60 fps</small></header>
+<div id="view">Loading scene…</div>
+<footer><button disabled>Play</button><input type="range" min="0" max="263" value="0" step="1" aria-label="Frame" disabled><output>1 / 264</output></footer>
+</main>
+<script type="module">
+const view = document.querySelector('#view'), button = document.querySelector('button')
+const slider = document.querySelector('input'), counter = document.querySelector('output')
+try {
+  const {createPlatformSeven} = await import('./platform-seven.js')
+  const {canvas,frame,fps,duration} = await createPlatformSeven()
+  view.replaceChildren(canvas)
+  button.disabled = slider.disabled = false
+  const count = Math.round(duration*fps)
+  slider.max = count-1
+  let handle = 0, start = 0, current = -1
+  function draw(n) {
+    if (n === current) return
+    frame(n/fps)
+    current = n
+    slider.value = n
+    counter.textContent = (n+1)+' / '+count
+  }
+  function pause(){cancelAnimationFrame(handle);handle=0;button.textContent='Play'}
+  function tick(now){
+    const n = Math.max(0,Math.floor((now-start)*fps/1000))
+    draw(Math.min(n,count-1))
+    if (n >= count-1) pause()
+    else handle=requestAnimationFrame(tick)
+  }
+  button.onclick = () => {
+    if (handle) return pause()
+    start = performance.now()-(current === count-1 ? 0 : current*1000/fps)
+    button.textContent='Pause'
+    handle=requestAnimationFrame(tick)
+  }
+  slider.oninput = () => {pause();draw(Number(slider.value))}
+  draw(0)
+} catch(e) {view.textContent = 'Unable to load the WebGL preview. '+e.message}
+</script>
+</body>
+</html>

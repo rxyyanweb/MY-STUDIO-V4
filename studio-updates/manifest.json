@@ -1,0 +1,137 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-18_11-06-41_detailed-3d-elevator-cinema-core",
+      "folder": "2026-12-18_11-06-41_detailed-3d-elevator-cinema-core",
+      "name": "Detailed 3D Elevator & Cinema Core",
+      "summary": "Captured modular custom assets and scene presets for zero-rework reuse.",
+      "createdAt": 1797592001666,
+      "date": "2026-12-18",
+      "time": "11:06:41 UTC",
+      "sizeBytes": 107545,
+      "sizeHuman": "105 KB",
+      "files": [
+        {
+          "path": "custom/aura-burst.js",
+          "sizeBytes": 3070
+        },
+        {
+          "path": "custom/blast-fx.js",
+          "sizeBytes": 3427
+        },
+        {
+          "path": "custom/callout-label.js",
+          "sizeBytes": 4507
+        },
+        {
+          "path": "custom/cctv-hud.js",
+          "sizeBytes": 3711
+        },
+        {
+          "path": "custom/chant-bubbles.js",
+          "sizeBytes": 1602
+        },
+        {
+          "path": "custom/cinema-fx.js",
+          "sizeBytes": 2693
+        },
+        {
+          "path": "custom/clock.js",
+          "sizeBytes": 3940
+        },
+        {
+          "path": "custom/comment-counter.js",
+          "sizeBytes": 1372
+        },
+        {
+          "path": "custom/detailed-chair.js",
+          "sizeBytes": 2917
+        },
+        {
+          "path": "custom/detailed-phone.js",
+          "sizeBytes": 7419
+        },
+        {
+          "path": "custom/detailed-sofa.js",
+          "sizeBytes": 2421
+        },
+        {
+          "path": "custom/detailed-table.js",
+          "sizeBytes": 2825
+        },
+        {
+          "path": "custom/elevator.js",
+          "sizeBytes": 18223
+        },
+        {
+          "path": "custom/flower-bouquet-mic.js",
+          "sizeBytes": 3353
+        },
+        {
+          "path": "custom/health-aura.js",
+          "sizeBytes": 3808
+        },
+        {
+          "path": "custom/house-keys.js",
+          "sizeBytes": 1950
+        },
+        {
+          "path": "custom/letter-card.js",
+          "sizeBytes": 3510
+        },
+        {
+          "path": "custom/luxury-casket.js",
+          "sizeBytes": 3093
+        },
+        {
+          "path": "custom/phone-chat.js",
+          "sizeBytes": 8368
+        },
+        {
+          "path": "custom/portal.js",
+          "sizeBytes": 2205
+        },
+        {
+          "path": "custom/question-marks.js",
+          "sizeBytes": 1049
+        },
+        {
+          "path": "custom/raining-ducks.js",
+          "sizeBytes": 1587
+        },
+        {
+          "path": "custom/scratched-watch.js",
+          "sizeBytes": 2959
+        },
+        {
+          "path": "custom/single-coffee.js",
+          "sizeBytes": 1777
+        },
+        {
+          "path": "custom/speech-bubble.js",
+          "sizeBytes": 2911
+        },
+        {
+          "path": "custom/speed-lines.js",
+          "sizeBytes": 1988
+        },
+        {
+          "path": "custom/stat-badge.js",
+          "sizeBytes": 1370
+        },
+        {
+          "path": "custom/tape-measure.js",
+          "sizeBytes": 2781
+        },
+        {
+          "path": "custom/thought-bubble.js",
+          "sizeBytes": 4392
+        },
+        {
+          "path": "custom/two-coffees.js",
+          "sizeBytes": 2317
+        }
+      ]
+    }
+  ]
+}

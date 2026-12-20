@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlotPop 3D Engine Runner</title>
+  <style>
+    @font-face {
+      font-family: "Lilita One";
+      src: url("/fonts/LilitaOne-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("/fonts/Montserrat-SemiBold.ttf") format("truetype");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Montserrat";
+      src: url("/fonts/Montserrat-Bold.ttf") format("truetype");
+      font-weight: 700 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Hand";
+      src: url("/fonts/PatrickHand-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #06080d;
+      display: grid;
+      place-items: center;
+    }
+    #out {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/three.module.js",
+        "three/addons/": "/vendor/three/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="out"></canvas>
+  <script type="module">
+    const send = (payload) => {
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage(payload, location.origin);
+        }
+      } catch {}
+    };
+    window.addEventListener('error', (ev) => {
+      if (!window.FAILED) window.FAILED = String(ev?.message || 'Engine runtime error');
+      send({ type: 'fk-error', message: window.FAILED });
+    });
+    window.addEventListener('unhandledrejection', (ev) => {
+      if (!window.FAILED) window.FAILED = String(ev?.reason?.message || ev?.reason || 'Unhandled engine rejection');
+      send({ type: 'fk-error', message: window.FAILED });
+    });
+
+    (async () => {
+      try {
+        await Promise.all(['600 28px Montserrat', '700 41px Montserrat', '40px "Lilita One"']
+          .map(font => document.fonts.load(font).catch(() => [])));
+        await document.fonts.ready;
+        send({ type: 'fk-load', pct: 4, stage: 'Loading 3D runtime...' });
+        await import(`/engine.js${location.search}`);
+        while (!window.READY && !window.FAILED) {
+          await new Promise((r) => setTimeout(r, 35));
+        }
+        if (window.FAILED) {
+          send({ type: 'fk-error', message: String(window.FAILED) });
+        } else {
+          send({
+            type: 'fk-ready',
+            size: window.SIZE || [1080, 1920],
+            dur: Number(window.DUR) || 30,
+            fps: Number(window.FPS) || 60,
+            beats: window.BEATS || [],
+            gpu: window.FK_GPU_INFO || null,
+          });
+        }
+      } catch (err) {
+        window.FAILED = String(err?.stack || err?.message || err);
+        send({ type: 'fk-error', message: window.FAILED });
+      }
+    })();
+  </script>
+</body>
+</html>

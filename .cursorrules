@@ -1,0 +1,12 @@
+Read `/AGENTS.md`, `/roblox-shorts-v4.0/roblox-shorts/SKILL.md`, and `/skills/ai-video-editor/SKILL.md` first before making changes.
+
+Runtime boot rule:
+- In cloud AI Studio workspaces, server on port 3000 is managed by the platform (never run `npm run dev` in shell).
+- In desktop/CLI AI environments (Cursor, Antigravity, Claude Code, OpenCode, ChatGPT/Codex), start `npm run dev` on port 3000 (`http://localhost:3000/studio.html`).
+
+Production rule:
+- Always follow Gates 1 -> 6 interactively (Duration -> Niche / AI Deep Research -> Script -> `.env` + Pre-Voice Character Emotion Tag Review -> Strict Scene Build & Audio Master Mix -> Sync `/public/` & `/studio.html`).
+- Default to 9:16 Shorts (`"format": "vertical"`) unless 16:9 or 1:1 is requested; read every spoken line literally so the visuals tell the story even on mute (use `custom/elevator.js` for elevator scenes).
+- Check `/studio-updates/manifest.json` first before building custom assets/maps, ask user permission (showing date & size) before reusing/updating a saved pack, and capture verified new custom assets to `/studio-updates/`.
+- Never place the brand logo behind any character's back (logo belongs strictly on at most ONE prop per video + safe background wall banners).
+- Never export MP4 via server CPU (`render.mjs video`) or offer ZIP downloads; always export via `/studio.html`.

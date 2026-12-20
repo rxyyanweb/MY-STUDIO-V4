@@ -1,0 +1,13 @@
+[
+  {
+    "id": "default-plotpop",
+    "label": "PlotPop Frenzy Default",
+    "createdAt": 1797776845969,
+    "isoTime": "2026-12-20T14:27:25.969Z",
+    "hasCustomLogo": false,
+    "hasCustomBanner": false,
+    "logoUrl": "/assets/aistudio/new_logo_ee9c88a8.png",
+    "bannerUrl": "/assets/aistudio/new_best_c441954c.png",
+    "isDefault": true
+  }
+]

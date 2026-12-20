@@ -1,0 +1,12 @@
+line 1 at snow street: "At midnight in the snow, Leo got a warning on his phone."
+  people: leo stand at [-2.2,2]; maya stand at [2.2,2] facing leo
+  things: detailed-phone HELD by leo
+line 2 at snow street: "Leo locked eyes on the glowing power burst and dashed ahead!"
+  people: leo stand at [-2.2,2]; maya stand at [2.2,2] facing leo
+  things: detailed-phone GONE; aura-burst GONE
+line 3 at snow street: "Boom! A blast hit the street, so Maya shoved him clear and h"
+  people: leo stand at [-2.2,2]; maya stand at [2.2,2] facing leo
+  things: detailed-phone on the -3,5 (leo); aura-burst GONE; blast-fx GONE
+line 4 at living room: "Safe inside by the table, would you survive that night?"
+  people: leo stand at [-2.2,1.5]; maya stand at [2.2,1.5]
+  things: detailed-phone on the -4,2 (leo); detailed-table on the -5.5,-1.5 (leo); detailed-chair on the 5.5,-1.5 (leo)

@@ -1,0 +1,9 @@
+T  [comedy]
+device: fridge
+
+ 1. [day, the kitchen]  "Dad looked at the fridge and smiled."
+    see: Dad stands at the fridge and grins while Mom stares at him
+    how: hold   shots: 2
+ 2. [day, the kitchen]  "Mom said nothing at all."
+    see: Mom squints, then turns angry, and Dad looks surprised
+    how: reaction   shots: 2

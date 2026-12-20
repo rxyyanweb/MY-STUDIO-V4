@@ -1,0 +1,420 @@
+{
+  "title": "Snow Street Glitch",
+  "directed": true,
+  "genre": "thriller",
+  "kind": "survival",
+  "caption": "viral-pop",
+  "weather": "snow",
+  "lighting": "cinematic",
+  "fps": 30,
+  "device": "detailed-phone",
+  "keys": [
+    "midnight",
+    "1%",
+    "Boom!",
+    "door"
+  ],
+  "cast": [
+    {
+      "name": "leo",
+      "preset": "kid",
+      "personality": "brave",
+      "why": "kid trying to reach safety during a midnight snow lockdown"
+    },
+    {
+      "name": "maya",
+      "preset": "sister",
+      "personality": "cheerful",
+      "why": "friend helping Leo spot the shelter and survive the blast"
+    }
+  ],
+  "places": [
+    {
+      "name": "snow street",
+      "build": "city:street",
+      "weather": "snow"
+    },
+    {
+      "name": "living room",
+      "build": "room:living"
+    }
+  ],
+  "beats": [
+    {
+      "line": "At midnight in the snow, Leo got a warning on his phone.",
+      "place": "snow street",
+      "how": [
+        "establish",
+        "sign",
+        "action"
+      ],
+      "see": "Leo holds up his glowing phone in the snowy street beside Maya while security cameras monitor them.",
+      "blocking": {
+        "leo": {
+          "at": [
+            -2.2,
+            2
+          ],
+          "pose": "stand"
+        },
+        "maya": {
+          "at": [
+            2.2,
+            2
+          ],
+          "pose": "stand",
+          "facing": "leo"
+        }
+      },
+      "shots": [
+        {
+          "on": 0,
+          "who": [
+            "leo",
+            "maya"
+          ],
+          "subject": "leo",
+          "camera": "front",
+          "frame": "wide",
+          "face": {
+            "leo": "shock",
+            "maya": "worried"
+          },
+          "act": {
+            "leo": [
+              {
+                "on": 0,
+                "pose": "hold_up",
+                "face": "shock"
+              }
+            ],
+            "maya": [
+              {
+                "on": 0,
+                "pose": "hug_self",
+                "face": "worried"
+              }
+            ]
+          },
+          "has": [
+            {
+              "thing": "detailed-phone",
+              "hold": "up"
+            },
+            {
+              "thing": "phone-chat",
+              "contact": "Alert HQ",
+              "time": "00:01",
+              "messages": [
+                {
+                  "from": "them",
+                  "text": "LOCKDOWN IN 10s!"
+                },
+                {
+                  "from": "me",
+                  "text": "Run for the house!"
+                }
+              ]
+            },
+            {
+              "thing": "cctv-hud",
+              "cam": "CAM 01 - STREET",
+              "time": "00:01:02"
+            }
+          ]
+        }
+      ],
+      "scene": "story-v4-test",
+      "style": "town"
+    },
+    {
+      "line": "Leo locked eyes on the glowing power burst and dashed ahead!",
+      "place": "snow street",
+      "how": [
+        "pov",
+        "action"
+      ],
+      "see": "First-person POV from Leo looking at Maya and a glowing aura burst, then wide action shot of Leo fast running with speed lines.",
+      "shots": [
+        {
+          "on": 0,
+          "who": [
+            "leo",
+            "maya"
+          ],
+          "subject": "maya",
+          "camera": "pov",
+          "frame": "pov",
+          "over": "leo",
+          "face": {
+            "leo": "determined",
+            "maya": "oh"
+          },
+          "act": {
+            "maya": [
+              {
+                "on": 0,
+                "pose": "point_accuse",
+                "face": "oh",
+                "look": "leo"
+              }
+            ]
+          },
+          "has": [
+            {
+              "thing": "detailed-phone",
+              "hold": "up"
+            },
+            {
+              "thing": "aura-burst",
+              "at": [
+                0,
+                5
+              ],
+              "color": "#38e8ff",
+              "blast": true
+            }
+          ]
+        },
+        {
+          "on": "dashed",
+          "who": [
+            "leo",
+            "maya"
+          ],
+          "subject": "leo",
+          "camera": "left",
+          "frame": "wide",
+          "face": {
+            "leo": "epic",
+            "maya": "star"
+          },
+          "act": {
+            "leo": [
+              {
+                "on": 0,
+                "seq": "fast_run",
+                "face": "epic"
+              }
+            ],
+            "maya": [
+              {
+                "on": 0,
+                "pose": "arms_up",
+                "face": "star"
+              }
+            ]
+          },
+          "has": [
+            {
+              "thing": "detailed-phone",
+              "gone": true
+            },
+            {
+              "thing": "aura-burst",
+              "gone": true
+            },
+            {
+              "thing": "health-aura",
+              "name": "LEO",
+              "hp": 95,
+              "maxHp": 100,
+              "power": "9,800",
+              "aura": 99,
+              "boost": true
+            },
+            {
+              "thing": "speed-lines",
+              "flash": true
+            }
+          ]
+        }
+      ],
+      "scene": "story-v4-test",
+      "style": "town"
+    },
+    {
+      "line": "Boom! A blast hit the street, so Maya shoved him clear and hugged him safe!",
+      "place": "snow street",
+      "how": [
+        "cause",
+        "result"
+      ],
+      "see": "An explosion blasts the street while Maya shoves Leo out of danger, then both hug happily.",
+      "shots": [
+        {
+          "on": 0,
+          "who": [
+            "leo",
+            "maya"
+          ],
+          "subject": "leo",
+          "camera": "right",
+          "frame": "wide",
+          "face": {
+            "leo": "scream",
+            "maya": "determined"
+          },
+          "act": {
+            "leo": [
+              {
+                "on": 0,
+                "seq": "blast_recoil",
+                "face": "scream"
+              }
+            ],
+            "maya": [
+              {
+                "on": 0,
+                "seq": "push_shove",
+                "face": "determined",
+                "look": "leo"
+              }
+            ]
+          },
+          "has": [
+            {
+              "thing": "blast-fx",
+              "at": [
+                0,
+                5
+              ],
+              "color": "#ff6a1f"
+            },
+            {
+              "thing": "detailed-phone",
+              "at": [
+                -3,
+                5
+              ]
+            }
+          ],
+          "sfx": "hit"
+        },
+        {
+          "on": "hugged",
+          "who": [
+            "maya",
+            "leo"
+          ],
+          "subject": "maya",
+          "camera": "two",
+          "frame": "medium",
+          "face": {
+            "maya": "love",
+            "leo": "grin"
+          },
+          "act": {
+            "maya": [
+              {
+                "on": 0,
+                "seq": "hug",
+                "face": "love",
+                "look": "leo"
+              }
+            ],
+            "leo": [
+              {
+                "on": 0,
+                "seq": "hug",
+                "face": "grin",
+                "look": "maya"
+              }
+            ]
+          },
+          "has": [
+            {
+              "thing": "blast-fx",
+              "gone": true
+            }
+          ]
+        }
+      ],
+      "scene": "story-v4-test",
+      "style": "town"
+    },
+    {
+      "line": "Safe inside by the table, would you survive that night?",
+      "place": "living room",
+      "how": [
+        "establish",
+        "action"
+      ],
+      "see": "Inside the living room next to a detailed table and chair, Leo shrugs and Maya waves.",
+      "blocking": {
+        "leo": {
+          "at": [
+            -2.2,
+            1.5
+          ],
+          "pose": "stand"
+        },
+        "maya": {
+          "at": [
+            2.2,
+            1.5
+          ],
+          "pose": "stand"
+        }
+      },
+      "shots": [
+        {
+          "on": 0,
+          "who": [
+            "leo",
+            "maya"
+          ],
+          "subject": "leo",
+          "camera": "front",
+          "frame": "wide",
+          "face": {
+            "leo": "cool",
+            "maya": "smirk"
+          },
+          "act": {
+            "leo": [
+              {
+                "on": 0,
+                "pose": "shrug",
+                "face": "cool"
+              }
+            ],
+            "maya": [
+              {
+                "on": 0,
+                "pose": "wave",
+                "loop": "wave",
+                "face": "smirk"
+              }
+            ]
+          },
+          "has": [
+            {
+              "thing": "detailed-phone",
+              "at": [
+                -4,
+                2
+              ]
+            },
+            {
+              "thing": "detailed-table",
+              "at": [
+                -5.5,
+                -1.5
+              ]
+            },
+            {
+              "thing": "detailed-chair",
+              "at": [
+                5.5,
+                -1.5
+              ]
+            }
+          ]
+        }
+      ],
+      "scene": "story-v4-test",
+      "style": "town"
+    }
+  ]
+}
